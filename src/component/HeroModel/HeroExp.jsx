@@ -2,16 +2,17 @@ import { OrbitControls } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { useMediaQuery } from 'react-responsive';
 import { Room } from './Room'
-import React from 'react'
 import HeroLights from './HeroLights';
+import Particles from './particles';
 
 function HeroExp() {
     const isTablet = useMediaQuery({query:'(max-width: 1024px)'});
-    const isMobile = useMediaQuery({query:'(max-width: 728px)'});
+    const isMobile = useMediaQuery({query:'(max-width: 768px)'});
     return (
         <Canvas camera={{ position: [0, 0, 15], fov: 45 }}>
       {/* deep blue ambient */}
       <HeroLights/>
+      <Particles count={100}/>
       <OrbitControls
         enablePan={false} 
         enableZoom={!isTablet} 
